@@ -55,6 +55,22 @@ namespace lab5
             }
         }
 
+        public List<string> GetFilteredBooks(string authorName)
+        {
+            using (var context = new BookstoreContext())
+            {
+                var query = context.Books.Include(b => b.Author).AsQueryable();
+
+                if (!string.IsNullOrWhiteSpace(authorName))
+                {
+                    query = query.Where(b => b.Author.Name.Contains(authorName));
+                }
+
+                return query.Select(b => $"{b.Title} by {b.Author.Name}, Book ID: {b.BookID}")
+                            .ToList();
+            }
+        }
+
         public void DeleteBook(int bookId)
         {
             using (var context = new BookstoreContext())
@@ -99,6 +115,7 @@ namespace lab5
         {
 
             AddAuthorWithBook(txtAuthorName.Text, txtBookTitle.Text);
+            MessageBox.Show("Book and Author added successfully!");
         }
 
         private void btnShowBooks_Click(object sender, EventArgs e)
@@ -109,15 +126,16 @@ namespace lab5
 
         private void btnDeleteBook_Click(object sender, EventArgs e)
         {
-            int bookId = int.Parse(txtBookID.Text);
-            using (var context = new BookstoreContext())
+            try
             {
-
-                var bookToDelete = context.Books.Find(bookId);
-                context.Books.Remove(bookToDelete);
-                context.SaveChanges();
+                int bookId = int.Parse(txtBookID.Text);
+                DeleteBook(bookId);
                 MessageBox.Show("Book and Author deleted sucessfully!");
+            }catch (Exception ex)
+            {
+                MessageBox.Show("BookID must not contain any letters.");
             }
+           
         }
 
         private void btnUpdateBook_Click(object sender, EventArgs e)
@@ -127,6 +145,15 @@ namespace lab5
             MessageBox.Show("Book and Author updated sucessfully!");
             btnShowBooks_Click(sender, e);
 
+        }
+
+        private void srchAuthor_TextChanged(object sender, EventArgs e)
+        {
+
+            string searchTerm = srchAuthor.Text;
+            var filteredResults = GetFilteredBooks(searchTerm);
+            listBoxBooks.DataSource = null;
+            listBoxBooks.DataSource = filteredResults;
         }
     }
 }

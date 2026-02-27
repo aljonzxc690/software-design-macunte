@@ -39,6 +39,8 @@
             label3 = new Label();
             btnDeleteBook = new Button();
             btnUpdateBook = new Button();
+            srchAuthor = new TextBox();
+            label4 = new Label();
             SuspendLayout();
             // 
             // txtAuthorName
@@ -138,11 +140,30 @@
             btnUpdateBook.UseVisualStyleBackColor = true;
             btnUpdateBook.Click += btnUpdateBook_Click;
             // 
+            // srchAuthor
+            // 
+            srchAuthor.Location = new Point(398, 55);
+            srchAuthor.Name = "srchAuthor";
+            srchAuthor.Size = new Size(354, 23);
+            srchAuthor.TabIndex = 11;
+            srchAuthor.TextChanged += srchAuthor_TextChanged;
+            // 
+            // label4
+            // 
+            label4.AutoSize = true;
+            label4.Location = new Point(398, 37);
+            label4.Name = "label4";
+            label4.Size = new Size(102, 15);
+            label4.TabIndex = 12;
+            label4.Text = "Author Searchbox";
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
+            Controls.Add(label4);
+            Controls.Add(srchAuthor);
             Controls.Add(btnUpdateBook);
             Controls.Add(btnDeleteBook);
             Controls.Add(label3);
@@ -174,5 +195,7 @@
         private Label label3;
         private Button btnDeleteBook;
         private Button btnUpdateBook;
+        private TextBox srchAuthor;
+        private Label label4;
     }
 }
